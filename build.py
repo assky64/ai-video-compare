@@ -461,6 +461,12 @@ def build():
     # stylesheet
     shutil.copyfile(os.path.join(ROOT, "static", "styles.css"), os.path.join(SITE_DIR, "styles.css"))
 
+    # Google Search Console ownership verification file (HTML file method)
+    shutil.copyfile(
+        os.path.join(ROOT, "static", "google365f7649d2c8736d.html"),
+        os.path.join(SITE_DIR, "google365f7649d2c8736d.html"),
+    )
+
     # hub
     with open(os.path.join(SITE_DIR, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(render_hub())
@@ -531,7 +537,7 @@ def build():
     print(f"Built {1 + len(PAGES)} HTML pages -> {SITE_DIR}")
     for p in PAGES:
         print(f"  {page_path(p['slug'])}")
-    print(f"  sitemap.xml ({len(urls)} urls), robots.txt, styles.css, favicon.svg, 404.html, _headers")
+    print(f"  sitemap.xml ({len(urls)} urls), robots.txt, styles.css, favicon.svg, 404.html, _headers, google365f7649d2c8736d.html")
     print("AFFILIATE_LINKS:")
     for k, v in AFFILIATE_LINKS.items():
         print(f"  {k}: {v}")
